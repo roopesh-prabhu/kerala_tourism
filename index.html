@@ -17,6 +17,7 @@
         <a href="#home">Home</a>
         <a href="#destinations">Explore</a>
         <a href="#contact">Book</a>
+        <a href="#summary">Summary</a>
       </nav>
       <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
     </div>
@@ -55,7 +56,7 @@
               <p>Wake up among tea plantations, misty views, and scenic mountain trails.</p>
               <div class="package-footer">
                 <span class="price">₹9,499</span>
-                <button class="btn btn-tertiary">View Details</button>
+                <a href="https://www.google.com/search?q=Munnar+Tea+Hills" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
           </article>
@@ -67,7 +68,7 @@
               <p>Glide through lush canals, coconut palms, and tranquil backwaters.</p>
               <div class="package-footer">
                 <span class="price">₹7,999</span>
-                <button class="btn btn-tertiary">View Details</button>
+                <a href="https://www.google.com/search?q=Alleppey+Backwaters" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
           </article>
@@ -79,7 +80,7 @@
               <p>Discover rich wildlife, scenic waterfalls, and refreshing forest escapes.</p>
               <div class="package-footer">
                 <span class="price">₹8,299</span>
-                <button class="btn btn-tertiary">View Details</button>
+                <a href="https://www.google.com/search?q=Wayanad+Hills" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
           </article>
@@ -129,6 +130,47 @@
                 <label for="durationDays">Duration of Trip (Days)</label>
                 <input type="number" id="durationDays" name="durationDays" min="1" value="3" required>
               </div>
+              <div class="form-group">
+                <label for="startDate">Travel Start Date</label>
+                <input type="date" id="startDate" name="startDate" required>
+              </div>
+              <div class="form-group">
+                <label for="endDate">Travel End Date</label>
+                <input type="date" id="endDate" name="endDate" required>
+              </div>
+              <div class="form-group">
+                <label>Guide Required?</label>
+                <div class="radio-group">
+                  <label><input type="radio" name="guideRequired" value="yes"> Yes</label>
+                  <label><input type="radio" name="guideRequired" value="no" checked> No</label>
+                </div>
+              </div>
+            </div>
+            <div id="guideOptions" class="form-group hidden">
+              <label for="guideSpecialist">Choose Guide Specialist</label>
+              <select id="guideSpecialist" name="guideSpecialist">
+                <option value="" disabled selected>Select a guide</option>
+                <option value="Asha - Naturalist (+91 98765 43211)">Asha – Naturalist (+91 98765 43211)</option>
+                <option value="Ravi - Zoologist (+91 98765 43212)">Ravi – Zoologist (+91 98765 43212)</option>
+                <option value="Priya - PhD in Botany (+91 98765 43213)">Priya – PhD in Botany (+91 98765 43213)</option>
+                <option value="Anil - Ecologist (+91 98765 43214)">Anil – Ecologist (+91 98765 43214)</option>
+                <option value="Sana - Naturalist (+91 98765 43215)">Sana – Naturalist (+91 98765 43215)</option>
+                <option value="Vikram - Zoologist (+91 98765 43216)">Vikram – Zoologist (+91 98765 43216)</option>
+                <option value="Meera - PhD in Botany (+91 98765 43217)">Meera – PhD in Botany (+91 98765 43217)</option>
+                <option value="Karan - Ecologist (+91 98765 43218)">Karan – Ecologist (+91 98765 43218)</option>
+                <option value="Nisha - Naturalist (+91 98765 43219)">Nisha – Naturalist (+91 98765 43219)</option>
+                <option value="Arjun - Zoologist (+91 98765 43220)">Arjun – Zoologist (+91 98765 43220)</option>
+                <option value="Deepa - PhD in Botany (+91 98765 43221)">Deepa – PhD in Botany (+91 98765 43221)</option>
+                <option value="Pranav - Ecologist (+91 98765 43222)">Pranav – Ecologist (+91 98765 43222)</option>
+                <option value="Rina - Naturalist (+91 98765 43223)">Rina – Naturalist (+91 98765 43223)</option>
+                <option value="Sahir - Zoologist (+91 98765 43224)">Sahir – Zoologist (+91 98765 43224)</option>
+                <option value="Leena - PhD in Botany (+91 98765 43225)">Leena – PhD in Botany (+91 98765 43225)</option>
+                <option value="Manoj - Ecologist (+91 98765 43226)">Manoj – Ecologist (+91 98765 43226)</option>
+                <option value="Anita - Naturalist (+91 98765 43227)">Anita – Naturalist (+91 98765 43227)</option>
+                <option value="Raj - Zoologist (+91 98765 43228)">Raj – Zoologist (+91 98765 43228)</option>
+                <option value="Nandini - PhD in Botany (+91 98765 43229)">Nandini – PhD in Botany (+91 98765 43229)</option>
+                <option value="Harish - Ecologist (+91 98765 43230)">Harish – Ecologist (+91 98765 43230)</option>
+              </select>
             </div>
 
             <div class="traveler-panel">
@@ -176,14 +218,32 @@
         </div>
       </section>
     </section>
+
+    <section id="summary-tab" class="tab-section hidden">
+      <div class="container back-bar">
+        <button type="button" class="btn back-btn" data-target="home">← Back to Home</button>
+      </div>
+      <section class="booking-section">
+        <div class="container section-heading">
+          <span class="section-label">Booking Summary</span>
+          <h2>Collected Details</h2>
+        </div>
+        <div class="container booking-card">
+          <div id="summaryContent">
+            <p>Submit the travel form to view your booking summary here.</p>
+          </div>
+        </div>
+      </section>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© 2026 Kerala Travels. Crafted for unforgettable journeys.</p>
+      <p>Call us: <a href="tel:+919876543210">+91 98765 43210</a></p>
       <div class="social-links">
-        <a href="#">Instagram</a>
-        <a href="#">Facebook</a>
+        <a href="https://www.instagram.com/keralatravels" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.facebook.com/keralatravels" target="_blank" rel="noopener noreferrer">Facebook</a>
         <a href="#">Twitter</a>
       </div>
     </div>

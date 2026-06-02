@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     home: document.getElementById('home-tab'),
     destinations: document.getElementById('destinations-tab'),
     contact: document.getElementById('contact-tab'),
+    summary: document.getElementById('summary-tab'),
   };
 
   const exploreBtn = document.getElementById('exploreTabBtn');
@@ -14,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('bookingForm');
   const addTravelerBtn = document.getElementById('addTravelerBtn');
   const travelerList = document.getElementById('travelerList');
+  const summaryContent = document.getElementById('summaryContent');
 
   function showTab(tabName) {
     Object.values(tabs).forEach(tab => tab.classList.add('hidden'));
@@ -76,6 +78,25 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTravelerTitles();
   });
 
+  const guideRadios = document.querySelectorAll('input[name="guideRequired"]');
+  const guideOptions = document.getElementById('guideOptions');
+  const guideSpecialist = document.getElementById('guideSpecialist');
+
+  function toggleGuideOptions() {
+    const selected = document.querySelector('input[name="guideRequired"]:checked')?.value;
+    if (selected === 'yes') {
+      guideOptions.classList.remove('hidden');
+      guideSpecialist.required = true;
+    } else {
+      guideOptions.classList.add('hidden');
+      guideSpecialist.required = false;
+      guideSpecialist.value = '';
+    }
+  }
+
+  guideRadios.forEach(radio => radio.addEventListener('change', toggleGuideOptions));
+  toggleGuideOptions();
+
   travelerList.addEventListener('click', event => {
     const removeButton = event.target.closest('.remove-traveler');
     if (!removeButton) return;
@@ -119,8 +140,55 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const fullName = form.fullName.value.trim();
-    alert(`Thank you, ${fullName}! Our team will contact you shortly.`);
+    const bookingData = {
+      fullName,
+      phone: form.phone.value.trim(),
+      email: form.email.value.trim(),
+      destination: form.destination.value,
+      durationDays: form.durationDays.value,
+      startDate: form.startDate.value,
+      endDate: form.endDate.value,
+      guideRequired: document.querySelector('input[name="guideRequired"]:checked').value,
+      guideSpecialist: form.guideSpecialist.value || 'None selected',
+    };
+
+    const travelers = Array.from(travelerList.querySelectorAll('.traveler-block')).map((block, index) => ({
+      name: block.querySelector('input[name="travelerName[]"]').value.trim(),
+      food: block.querySelector('select[name="foodPreference[]"]').value,
+      stay: block.querySelector('select[name="stayPreference[]"]').value,
+    }));
+
+    summaryContent.innerHTML = `
+      <div class="booking-summary">
+        <h3>Thank you, ${bookingData.fullName}!</h3>
+        <p>Your booking details are below:</p>
+        <dl>
+          <dt>Phone</dt><dd>${bookingData.phone}</dd>
+          <dt>Email</dt><dd>${bookingData.email}</dd>
+          <dt>Destination</dt><dd>${bookingData.destination}</dd>
+          <dt>Trip Duration</dt><dd>${bookingData.durationDays} days</dd>
+          <dt>Start Date</dt><dd>${bookingData.startDate}</dd>
+          <dt>End Date</dt><dd>${bookingData.endDate}</dd>
+          <dt>Guide Required</dt><dd>${bookingData.guideRequired === 'yes' ? 'Yes' : 'No'}</dd>
+          ${bookingData.guideRequired === 'yes' ? `<dt>Guide Specialist</dt><dd>${bookingData.guideSpecialist}</dd>` : ''}
+        </dl>
+        <div class="traveler-summary">
+          <h4>Travelers</h4>
+          ${travelers.map((traveler, idx) => `
+            <div class="traveler-summary-item">
+              <strong>Traveler ${idx + 1}</strong>
+              <p>Name: ${traveler.name}</p>
+              <p>Food: ${traveler.food}</p>
+              <p>Stay: ${traveler.stay}</p>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    showTab('summary');
     form.reset();
+    toggleGuideOptions();
     travelerList.innerHTML = '';
     travelerList.appendChild(createTravelerBlock());
     updateTravelerTitles();
