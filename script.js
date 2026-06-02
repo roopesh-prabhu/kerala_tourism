@@ -17,6 +17,54 @@ document.addEventListener('DOMContentLoaded', () => {
   const travelerList = document.getElementById('travelerList');
   const summaryContent = document.getElementById('summaryContent');
 
+  // Date and Duration Auto-Calculation
+  const durationInput = document.getElementById('durationDays');
+  const startDateInput = document.getElementById('startDate');
+  const endDateInput = document.getElementById('endDate');
+
+  function calculateEndDate() {
+    const startDate = startDateInput.value;
+    const duration = parseInt(durationInput.value) || 0;
+
+    if (startDate && duration > 0) {
+      const start = new Date(startDate);
+      const end = new Date(start);
+      end.setDate(end.getDate() + duration - 1); // -1 because start day is day 1
+      const endDateString = end.toISOString().split('T')[0];
+      endDateInput.value = endDateString;
+    }
+  }
+
+  function calculateDuration() {
+    const startDate = startDateInput.value;
+    const endDate = endDateInput.value;
+
+    if (startDate && endDate) {
+      const start = new Date(startDate);
+      const end = new Date(endDate);
+      
+      if (end >= start) {
+        const timeDiff = end - start;
+        const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24)) + 1; // +1 to include start day
+        durationInput.value = daysDiff;
+      }
+    }
+  }
+
+  durationInput.addEventListener('change', calculateEndDate);
+  startDateInput.addEventListener('change', calculateEndDate);
+  endDateInput.addEventListener('change', calculateDuration);
+
+  // Validate maximum duration
+  durationInput.addEventListener('input', () => {
+    const duration = parseInt(durationInput.value) || 0;
+    if (duration > 10) {
+      alert('Maximum duration of trip is 10 days');
+      durationInput.value = 10;
+      calculateEndDate();
+    }
+  });
+
   function showTab(tabName) {
     Object.values(tabs).forEach(tab => tab.classList.add('hidden'));
     const selectedTab = tabs[tabName];
