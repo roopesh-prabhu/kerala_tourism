@@ -179,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     siteNav.classList.toggle('active');
   });
 
-  form.addEventListener('submit', event => {
+  form.addEventListener('submit', async event => {
     event.preventDefault();
 
     if (!form.checkValidity()) {
@@ -206,40 +206,64 @@ document.addEventListener('DOMContentLoaded', () => {
       stay: block.querySelector('select[name="stayPreference[]"]').value,
     }));
 
-    summaryContent.innerHTML = `
-      <div class="booking-summary">
-        <h3>Thank you, ${bookingData.fullName}!</h3>
-        <p>Your booking details are below:</p>
-        <dl>
-          <dt>Phone</dt><dd>${bookingData.phone}</dd>
-          <dt>Email</dt><dd>${bookingData.email}</dd>
-          <dt>Destination</dt><dd>${bookingData.destination}</dd>
-          <dt>Trip Duration</dt><dd>${bookingData.durationDays} days</dd>
-          <dt>Start Date</dt><dd>${bookingData.startDate}</dd>
-          <dt>End Date</dt><dd>${bookingData.endDate}</dd>
-          <dt>Guide Required</dt><dd>${bookingData.guideRequired === 'yes' ? 'Yes' : 'No'}</dd>
-          ${bookingData.guideRequired === 'yes' ? `<dt>Guide Specialist</dt><dd>${bookingData.guideSpecialist}</dd>` : ''}
-        </dl>
-        <div class="traveler-summary">
-          <h4>Travelers</h4>
-          ${travelers.map((traveler, idx) => `
-            <div class="traveler-summary-item">
-              <strong>Traveler ${idx + 1}</strong>
-              <p>Name: ${traveler.name}</p>
-              <p>Food: ${traveler.food}</p>
-              <p>Stay: ${traveler.stay}</p>
-            </div>
-          `).join('')}
-        </div>
-      </div>
-    `;
+    try {
+      // Send booking data to backend
+      const response = await fetch('/submit_booking', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(bookingData),
+      });
 
-    showTab('summary');
-    form.reset();
-    toggleGuideOptions();
-    travelerList.innerHTML = '';
-    travelerList.appendChild(createTravelerBlock());
-    updateTravelerTitles();
+      const result = await response.json();
+
+      if (!response.ok) {
+        alert(`Error: ${result.error || 'Failed to submit booking'}`);
+        return;
+      }
+
+      // Display summary after successful database save
+      summaryContent.innerHTML = `
+        <div class="booking-summary">
+          <h3>Thank you, ${bookingData.fullName}!</h3>
+          <p><strong style="color: green;">✓ Your booking has been saved to our database!</strong></p>
+          <p>Booking ID: <strong>${result.bookingId}</strong></p>
+          <p>Your booking details are below:</p>
+          <dl>
+            <dt>Phone</dt><dd>${bookingData.phone}</dd>
+            <dt>Email</dt><dd>${bookingData.email}</dd>
+            <dt>Destination</dt><dd>${bookingData.destination}</dd>
+            <dt>Trip Duration</dt><dd>${bookingData.durationDays} days</dd>
+            <dt>Start Date</dt><dd>${bookingData.startDate}</dd>
+            <dt>End Date</dt><dd>${bookingData.endDate}</dd>
+            <dt>Guide Required</dt><dd>${bookingData.guideRequired === 'yes' ? 'Yes' : 'No'}</dd>
+            ${bookingData.guideRequired === 'yes' ? `<dt>Guide Specialist</dt><dd>${bookingData.guideSpecialist}</dd>` : ''}
+          </dl>
+          <div class="traveler-summary">
+            <h4>Travelers</h4>
+            ${travelers.map((traveler, idx) => `
+              <div class="traveler-summary-item">
+                <strong>Traveler ${idx + 1}</strong>
+                <p>Name: ${traveler.name}</p>
+                <p>Food: ${traveler.food}</p>
+                <p>Stay: ${traveler.stay}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      showTab('summary');
+      form.reset();
+      toggleGuideOptions();
+      travelerList.innerHTML = '';
+      travelerList.appendChild(createTravelerBlock());
+      updateTravelerTitles();
+    } catch (error) {
+      console.error('Error submitting booking:', error);
+      alert('Error: Could not submit booking. Please try again.');
+    }
   });
 
   updateTravelerTitles();
