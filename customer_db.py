@@ -13,14 +13,19 @@ def initialize_database(db_path: str) -> sqlite3.Connection:
         """
         CREATE TABLE IF NOT EXISTS booking_requests (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            transaction_id TEXT UNIQUE NOT NULL,
             full_name TEXT NOT NULL,
             phone TEXT NOT NULL,
             email TEXT NOT NULL,
             destination TEXT,
+            number_of_travelers INTEGER DEFAULT 1,
             trip_duration INTEGER,
             start_date TEXT,
             end_date TEXT,
-            guide_required TEXT
+            guide_required TEXT,
+            price_per_person INTEGER,
+            total_amount INTEGER,
+            booking_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
         """
     )

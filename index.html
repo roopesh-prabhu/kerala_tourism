@@ -55,7 +55,7 @@
               <h3>Munnar Hills</h3>
               <p>Wake up among tea plantations, misty views, and scenic mountain trails.</p>
               <div class="package-footer">
-                <span class="price">₹9,499</span>
+                <span class="price">₹4999(Per Person Per Day)</span>
                 <a href="https://www.google.com/search?q=Munnar+Tea+Hills" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
@@ -67,7 +67,7 @@
               <h3>Alleppey Houseboats</h3>
               <p>Glide through lush canals, coconut palms, and tranquil backwaters.</p>
               <div class="package-footer">
-                <span class="price">₹7,999</span>
+                <span class="price">₹1500(Per Person+Per Day)</span>
                 <a href="https://www.google.com/search?q=Alleppey+Backwaters" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
@@ -79,7 +79,7 @@
               <h3>Wayanad Wildlife</h3>
               <p>Discover rich wildlife, scenic waterfalls, and refreshing forest escapes.</p>
               <div class="package-footer">
-                <span class="price">₹8,299</span>
+                <span class="price">₹5999(Per Person Per Day)</span>
                 <a href="https://www.google.com/search?q=Wayanad+Hills" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
@@ -91,7 +91,7 @@
               <h3>Vadakkunatha Temple</h3>
               <p>Experience sacred temple rituals, historic architecture, and Kerala's spiritual heritage.</p>
               <div class="package-footer">
-                <span class="price">₹6,799</span>
+                <span class="price">₹1999(Per Person)</span>
                 <a href="https://www.google.com/search?q=Vadakkunatha+Temple" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
@@ -101,9 +101,9 @@
             <div class="package-image package-anamudi"></div>
             <div class="package-copy">
               <h3>Anamudi Hills</h3>
-              <p>Trek Kerala's highest peak and enjoy misty hilltops with panoramic views.</p>
+              <p>Trek Kerala's highest peak and enjoy misty hilltops with panoramic views.Trucking+Jeep Ride +Horse Ride</p>
               <div class="package-footer">
-                <span class="price">₹8,999</span>
+                <span class="price">₹6999(Per Person)</span>
                 <a href="https://www.google.com/search?q=Anamudi+Hills" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
@@ -127,7 +127,7 @@
               <h3>Thrissur Kalamandalam</h3>
               <p>Enjoy classical dance, drama, and Kerala art traditions at Kalamandalam.</p>
               <div class="package-footer">
-                <span class="price">₹6,299</span>
+                <span class="price">₹2499(Per Person)</span>
                 <a href="https://www.google.com/search?q=Thrissur+Kalamandalam" target="_blank" rel="noopener noreferrer" class="btn btn-tertiary">View Details</a>
               </div>
             </div>
@@ -177,18 +177,25 @@
                   <option value="Gavi Visit">Gavi Visit</option>
                   <option value="Thrissur Kalamandalam">Thrissur Kalamandalam</option>
                 </select>
+                <small class="pricing-info"><strong>Price per person per day:</strong> <span id="pricePerDay">—</span></small>
+              </div>
+              <div class="form-group">
+                <label for="numberOfTravelers">Number of Travelers</label>
+                <input type="number" id="numberOfTravelers" name="numberOfTravelers" min="1" value="1" required>
               </div>
               <div class="form-group">
                 <label for="durationDays">Duration of Trip (Days)</label>
-                <input type="number" id="durationDays" name="durationDays" min="1" value="3" required>
+                <select id="durationDays" name="durationDays" required>
+                  <option value="1">1</option>
+                  <option value="3" selected>3</option>
+                  <option value="5">5</option>
+                  <option value="7">7</option>
+                  <option value="10">10</option>
+                </select>
               </div>
               <div class="form-group">
                 <label for="startDate">Travel Start Date</label>
                 <input type="date" id="startDate" name="startDate" required>
-              </div>
-              <div class="form-group">
-                <label for="endDate">Travel End Date</label>
-                <input type="date" id="endDate" name="endDate" required>
               </div>
               <div class="form-group">
                 <label>Guide Required?</label>
@@ -252,16 +259,30 @@
                       </select>
                     </div>
                     <div class="form-group">
-                      <label>Stay Preference</label>
-                      <select name="stayPreference[]" required>
-                        <option value="" disabled selected>Select stay style</option>
-                        <option value="Premium">Premium</option>
-                        <option value="Middle Class">Middle Class</option>
-                        <option value="Dormitory">Dormitory</option>
-                      </select>
+                      <label>Age</label>
+                      <input type="number" name="travelerAge[]" min="0" value="30" required>
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
+
+            <div class="pricing-summary" id="pricingSummary">
+              <div class="pricing-row">
+                <span>Price per person per day:</span>
+                <strong>₹<span id="summaryPricePerDay">0</span></strong>
+              </div>
+              <div class="pricing-row">
+                <span>Number of travelers:</span>
+                <strong><span id="summaryTravelers">1</span></strong>
+              </div>
+              <div class="pricing-row">
+                <span>Duration:</span>
+                <strong><span id="summaryDuration">3</span> days</strong>
+              </div>
+              <div class="pricing-row pricing-total">
+                <span>TOTAL PRICE:</span>
+                <strong>₹<span id="totalPrice">0</span></strong>
               </div>
             </div>
 
